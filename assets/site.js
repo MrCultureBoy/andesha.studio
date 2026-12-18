@@ -125,7 +125,7 @@
     requestAnimationFrame(function () {
       attente = false;
       var y = window.scrollY;
-      if (window.innerWidth > 1020 || y < 160) racine.classList.remove('barre-cachee');
+      if (window.innerWidth > 1140 || y < 160) racine.classList.remove('barre-cachee');
       else if (y > dernier + 6) racine.classList.add('barre-cachee');
       else if (y < dernier - 6) racine.classList.remove('barre-cachee');
       dernier = y;
@@ -149,7 +149,7 @@
     setTimeout(function () { el.textContent = but; }, 2600);
   });
 
-  // L'itinéraire de l'accueil : quatre points, celui de l'escale en vue grossit.
+  // L'itinéraire de l'accueil : un point par monde, celui de l'escale en vue grossit.
   var escales = document.querySelector('.escales'), itineraire = document.querySelector('.itineraire');
   var etapes = itineraire ? [].slice.call(itineraire.querySelectorAll('a')) : [];
   function pasEscale() { return escales.offsetHeight / Math.max(1, etapes.length); }
@@ -196,10 +196,10 @@
     });
   });
 
-  // Le quatuor : le nom du canal survolé s'écrit sous les quatre points.
+  // Le sigle : le nom du monde survolé (cercle ou étoile) s'écrit dessous.
   var legende = document.querySelector('.legende');
-  if (legende) [].forEach.call(document.querySelectorAll('.q'), function (q) {
-    q.addEventListener('mouseenter', function () { legende.textContent = q.dataset.nom; legende.style.color = 'var(--' + q.className.match(/q-(\w+)/)[1] + '-texte)'; });
+  if (legende) [].forEach.call(document.querySelectorAll('.quatuor [data-nom]'), function (q) {
+    q.addEventListener('mouseenter', function () { legende.textContent = q.dataset.nom; legende.style.color = 'var(--' + q.dataset.vers + '-texte)'; });
     q.addEventListener('mouseleave', function () { legende.textContent = legende.dataset.repos; legende.style.color = ''; });
   });
 

@@ -16,6 +16,8 @@
   --creation: #D9482B; --creation-texte: #B23A20;
   --arte: #3D4DFF; --arte-texte: #3443E6;
   --apps: #0E9A84; --apps-texte: #0B6F60;
+  --gestion: #16161A; --gestion-texte: #16161A;
+  --forme-etoile: polygon(50.0% 0.0%, 50.4% 6.5%, 51.7% 12.9%, 53.8% 19.1%, 56.7% 25.0%, 60.3% 30.4%, 64.6% 35.4%, 69.6% 39.7%, 75.0% 43.3%, 80.9% 46.2%, 87.1% 48.3%, 93.5% 49.6%, 100.0% 50.0%, 93.5% 50.4%, 87.1% 51.7%, 80.9% 53.8%, 75.0% 56.7%, 69.6% 60.3%, 64.6% 64.6%, 60.3% 69.6%, 56.7% 75.0%, 53.8% 80.9%, 51.7% 87.1%, 50.4% 93.5%, 50.0% 100.0%, 49.6% 93.5%, 48.3% 87.1%, 46.2% 80.9%, 43.3% 75.0%, 39.7% 69.6%, 35.4% 64.6%, 30.4% 60.3%, 25.0% 56.7%, 19.1% 53.8%, 12.9% 51.7%, 6.5% 50.4%, 0.0% 50.0%, 6.5% 49.6%, 12.9% 48.3%, 19.1% 46.2%, 25.0% 43.3%, 30.4% 39.7%, 35.4% 35.4%, 39.7% 30.4%, 43.3% 25.0%, 46.2% 19.1%, 48.3% 12.9%, 49.6% 6.5%);
   --signal: var(--encre); --signal-texte: var(--encre-2);
   --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -33,11 +35,13 @@ html[data-theme="nuit"] {
   --creation: #FF8566; --creation-texte: #FF8566;
   --arte: #8F9AFF; --arte-texte: #A3ACFF;
   --apps: #56CDB6; --apps-texte: #56CDB6;
+  --gestion: #EDEDF0; --gestion-texte: #EDEDF0;
 }
 [data-canal="rt"] { --signal: var(--rt); --signal-texte: var(--rt-texte); }
 [data-canal="creation"] { --signal: var(--creation); --signal-texte: var(--creation-texte); }
 [data-canal="arte"] { --signal: var(--arte); --signal-texte: var(--arte-texte); }
 [data-canal="apps"] { --signal: var(--apps); --signal-texte: var(--apps-texte); }
+[data-canal="gestion"] { --signal: var(--gestion); --signal-texte: var(--gestion-texte); }
 /* Sur une page de canal, les boutons pleins prennent la couleur du canal. */
 body[data-canal] { --plein: var(--signal-texte); --plein-texte: #FFFFFF; }
 html[data-theme="nuit"] body[data-canal] { --plein: var(--signal); --plein-texte: #0D0D0F; }
@@ -76,6 +80,8 @@ body[data-canal] .barre::before { background: var(--signal); }
 .onglet[aria-current="page"] { color: var(--encre); }
 .onglet[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--signal); view-transition-name: trait-onglet; }
 .point { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); flex: none; display: inline-block; }
+/* Le cinquième monde n'a pas de cercle : son signe est l'étoile du sigle. */
+.onglet[data-canal="gestion"] .point, .v-gestion .point, .monde[data-monde="gestion"] .signal .point { width: 12px; height: 12px; border-radius: 0; clip-path: var(--forme-etoile); }
 .onglet .point { opacity: 1; transition: opacity .15s, transform .25s var(--sortie); }
 .onglet:hover .point, .onglet[aria-current="page"] .point { opacity: 1; }
 .onglet[aria-current="page"] .point { transform: scale(1.15); }
@@ -119,7 +125,8 @@ h3 { font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -.01e
 .q-rt { --c: var(--rt); } .q-creation { --c: var(--creation); animation-delay: -2.2s; } .q-arte { --c: var(--arte); animation-delay: -4.5s; } .q-apps { --c: var(--apps); animation-delay: -6.7s; }
 a.q:hover { scale: 1.06; box-shadow: 0 0 0 10px color-mix(in srgb, var(--c) 16%, transparent); animation-play-state: paused; }
 @keyframes flotte { 50% { translate: 0 -6px; } }
-.etoile { position: absolute; left: 50%; top: 50%; width: 39.6%; height: 39.6%; margin: -19.8% 0 0 -19.8%; fill: var(--encre); pointer-events: none; animation: scintille 9s var(--sortie) infinite; }
+.etoile { position: absolute; left: 50%; top: 50%; width: 39.6%; height: 39.6%; margin: -19.8% 0 0 -19.8%; background: var(--gestion); clip-path: var(--forme-etoile); transition: transform .45s var(--sortie); animation: scintille 9s var(--sortie) infinite; }
+a.etoile:hover { transform: scale(1.18); animation-play-state: paused; }
 @keyframes scintille { 0%, 70% { rotate: 0deg; scale: 1; } 82% { scale: 1.16; } 100% { rotate: 90deg; scale: 1; } }
 .quatuor.fixe .q, .quatuor.fixe .etoile { animation: none; }
 .legende { font-size: 13px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--encre-3); min-height: 1.6em; transition: color .2s; }
@@ -152,13 +159,20 @@ body[data-canal] .panneaux .sur { color: var(--signal-texte); }
 .monde[data-monde="apps"] { color-scheme: light; --fond: #E6F5F1; --surface: #FFFFFF; --creux: #D2ECE5; --trait: #C2E2D9; --trait-fort: #A2CEC2; --encre: #082520; --encre-2: #2F534C; --encre-3: #557A72; --signal: #0E9A84; --signal-texte: #0B6F60; --plein: #0B6F60; --plein-texte: #FFFFFF; }
 html[data-theme="nuit"] .monde[data-monde="creation"] { color-scheme: dark; --fond: #26100B; --surface: #331811; --creux: #3C1D15; --trait: #4C271E; --trait-fort: #68372B; --encre: #FFEDE6; --encre-2: #E2BFB3; --encre-3: #B29186; --signal: #FF8566; --signal-texte: #FF9B82; --plein: #FF8566; --plein-texte: #26100B; }
 html[data-theme="nuit"] .monde[data-monde="apps"] { color-scheme: dark; --fond: #06211D; --surface: #0C2D28; --creux: #103631; --trait: #17443D; --trait-fort: #245C53; --encre: #E6F7F3; --encre-2: #B4D8D0; --encre-3: #84AFA6; --signal: #56CDB6; --signal-texte: #70D9C4; --plein: #56CDB6; --plein-texte: #06211D; }
-.monde[data-monde="rt"], .monde[data-monde="arte"] { --rt: #E2B55A; --creation: #FF8566; --arte: #8F9AFF; --apps: #56CDB6; }
+.monde[data-monde="gestion"] { color-scheme: light; --fond: #E6E7EC; --surface: #FFFFFF; --creux: #D9DAE1; --trait: #CACCD6; --trait-fort: #B0B3C0; --encre: #16161A; --encre-2: #40414C; --encre-3: #62646F; --signal: #16161A; --signal-texte: #16161A; --plein: #16161A; --plein-texte: #FFFFFF; }
+html[data-theme="nuit"] .monde[data-monde="gestion"] { color-scheme: dark; --fond: #1D1E25; --surface: #272931; --creux: #2D2F39; --trait: #373A46; --trait-fort: #4C4F5E; --encre: #F2F2F5; --encre-2: #C5C6D0; --encre-3: #9698A6; --signal: #EDEDF0; --signal-texte: #EDEDF0; --plein: #EDEDF0; --plein-texte: #16161A; }
+.monde[data-monde="rt"], .monde[data-monde="arte"] { --rt: #E2B55A; --creation: #FF8566; --arte: #8F9AFF; --apps: #56CDB6; --gestion: #EDEDF0; }
+.monde[data-monde="gestion"] { --gestion: var(--signal); }
 /* Un semis de points, comme un ciel : plus dense vers la planète. */
 .monde::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
   background-image: radial-gradient(circle, color-mix(in srgb, var(--encre) 34%, transparent) 0 1px, transparent 1.6px), radial-gradient(circle, color-mix(in srgb, var(--encre) 22%, transparent) 0 1px, transparent 1.6px);
   background-size: 132px 132px, 84px 84px; background-position: 18px 26px, 58px 70px;
   -webkit-mask-image: linear-gradient(115deg, transparent 30%, #000 95%); mask-image: linear-gradient(115deg, transparent 30%, #000 95%); }
 .astre { display: block; border-radius: 50%; background: var(--astre); }
+/* Gestion et finance : un papier quadrillé pour ciel, et l'étoile du sigle pour astre. */
+.monde[data-monde="gestion"]::before { opacity: 1; background-image: linear-gradient(to right, color-mix(in srgb, var(--encre) 9%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--encre) 9%, transparent) 1px, transparent 1px); background-size: 44px 44px, 44px 44px; background-position: 0 0, 0 0; }
+.monde[data-monde="gestion"] .astre { border-radius: 0; clip-path: var(--forme-etoile); }
+.monde[data-monde="gestion"] .scene .astre { inset: 11%; box-shadow: none; }
 .scene { --t: clamp(270px, 34vw, 430px); position: relative; width: var(--t); height: var(--t); flex: none; }
 .scene::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--astre) 30%, transparent), transparent 64%); }
 .scene .astre { position: absolute; inset: 25%; box-shadow: inset calc(var(--t) * -.04) calc(var(--t) * -.05) calc(var(--t) * .12) rgb(0 0 0 / .16); }
@@ -184,7 +198,7 @@ html[data-theme="nuit"] .monde[data-monde="apps"] { color-scheme: dark; --fond: 
 .escale .scene { margin-right: calc(-1 * clamp(0px, 3vw, 44px)); transition: scale .6s var(--sortie); }
 .escale:hover .scene { scale: 1.03; }
 @media (min-width: 900px) and (min-height: 620px) {
-  .escales { padding-bottom: 50px; }
+  .escales { padding-bottom: 62px; }
   .escale { position: sticky; top: calc(var(--barre) + 14px + var(--i) * 12px); height: calc(100svh - var(--barre) - 64px); min-height: 0; max-height: 700px; box-shadow: 0 -1px 0 color-mix(in srgb, var(--encre) 10%, transparent); }
 }
 @supports (animation-timeline: view()) {
@@ -202,7 +216,8 @@ html[data-theme="nuit"] .monde[data-monde="apps"] { color-scheme: dark; --fond: 
 .itineraire span { padding: 3px 9px; border-radius: 6px; background: #16161A; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; opacity: 0; translate: 6px 0; transition: opacity .2s, translate .2s; }
 .itineraire a:hover span, .itineraire a:focus-visible span { opacity: 1; translate: 0; }
 .itineraire a.ici i { scale: 1.7; opacity: 1; }
-.v-rt { --c: var(--rt); } .v-creation { --c: var(--creation); } .v-arte { --c: var(--arte); } .v-apps { --c: var(--apps); }
+.v-rt { --c: var(--rt); } .v-creation { --c: var(--creation); } .v-arte { --c: var(--arte); } .v-apps { --c: var(--apps); } .v-gestion { --c: var(--gestion); }
+.itineraire .v-gestion i { width: 14px; height: 14px; margin-right: -2px; border-radius: 0; clip-path: var(--forme-etoile); box-shadow: none; }
 
 /* ── Page de canal : l'entrée dans le monde ───────────────────── */
 .entree .ouverture { padding-top: clamp(44px, 6vw, 80px); padding-bottom: clamp(44px, 6vw, 76px); }
@@ -365,6 +380,7 @@ html[data-theme="nuit"] .monde[data-monde="apps"] { color-scheme: dark; --fond: 
 .mondes-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .mini { display: flex; align-items: center; gap: 16px; padding: 22px; border-radius: 16px; border: 1px solid var(--trait); }
 .mini .astre { width: 52px; height: 52px; flex: none; }
+@media (min-width: 900px) { .mondes-mini { grid-template-columns: repeat(6, 1fr); } .mini { grid-column: span 2; } .mini:nth-child(n+4) { grid-column: span 3; } }
 .mini div { display: grid; gap: 2px; } .mini div span { font-size: 14.5px; color: var(--encre-2); }
 .specimens { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .specimen { padding: 24px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); color: var(--encre-2); font-size: 15.5px; }
@@ -389,16 +405,17 @@ html[data-theme="nuit"] .monde[data-monde="apps"] { color-scheme: dark; --fond: 
 .js .revele.vu { opacity: 1; transform: none; }
 
 /* ── Écrans étroits ───────────────────────────────────────────── */
-@media (max-width: 1020px) {
+/* Cinq onglets : la barre passe sur deux lignes dès 1140 px. */
+@media (max-width: 1140px) {
   .barre-dedans { flex-wrap: wrap; padding-top: 4px; }
   .marque { margin-right: auto; }
   .onglets { order: 3; flex: 0 0 calc(100% + 2 * var(--marge)); margin: 0 calc(-1 * var(--marge)); padding: 0 calc(var(--marge) - 12px); height: 44px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--trait); }
   .onglets::-webkit-scrollbar { display: none; }
   .onglet::before { inset: 6px 0; }
   :root { --barre: 97px; }
-  .contact { grid-template-columns: 1fr; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1020px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 1140px) {
   .barre-cachee .barre { transform: translateY(-100%); }
   .barre-cachee .sous-onglets-rail { top: 0; }
 }
@@ -438,4 +455,64 @@ html[data-theme="nuit"] .monde[data-monde="apps"] { color-scheme: dark; --fond: 
 @media print {
   .barre, .sous-onglets-rail, .formulaire, .brouillon { display: none !important; }
   .js .panneau[hidden] { display: block; } .js .revele { opacity: 1; transform: none; }
+}
+
+/* ── Portfolio : une sélection discrète en bas de l'accueil, la liste entière sur sa page ── */
+/* Une couleur par famille : les quatre signaux, le graphite de l'étoile, et un gris. */
+.f-entreprendre { --f: var(--rt); } .f-associations { --f: var(--arte); } .f-benevolat { --f: var(--creation); } .f-evenements { --f: var(--apps); } .f-scene { --f: var(--gestion); } .f-metiers { --f: var(--encre-3); }
+.selection { padding-top: clamp(32px, 4.5vw, 52px); padding-bottom: clamp(48px, 7vw, 80px); border-top: 1px solid var(--trait); }
+.selection .tete { margin-bottom: 18px; }
+.selection h2 { margin-top: 8px; font-size: clamp(19px, 2vw, 23px); line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+.selection .intro { margin-top: 4px; font-size: 14.5px; color: var(--encre-3); }
+.retenues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
+.retenues li { border-bottom: 1px solid var(--trait); }
+.retenues li:nth-child(-n+2) { border-top: 1px solid var(--trait); }
+.retenues a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 1px 10px; padding: 11px 6px; border-radius: 8px; transition: background .15s; }
+.retenues a:hover { background: var(--creux); }
+.c-an { grid-row: span 2; padding-top: 2px; font-size: 13px; color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.c-titre { font-size: 15px; line-height: 1.4; }
+.c-titre strong { font-weight: 600; }
+.c-org { color: var(--encre-2); }
+.c-org::before { content: "·"; margin: 0 7px; color: var(--encre-3); }
+.c-fait { font-size: 13.5px; color: var(--encre-3); }
+.retenues-suite { margin-top: 16px; }
+.retenues-suite a { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: var(--encre-2); }
+.retenues-suite a:hover { color: var(--encre); }
+.portfolio-tete { padding-top: clamp(48px, 8vw, 88px); padding-bottom: 0; }
+.portfolio-tete h1 { margin-top: 18px; }
+.journal { padding-top: clamp(28px, 4vw, 44px); padding-bottom: clamp(56px, 8vw, 96px); }
+.filtres { display: none; flex-wrap: wrap; gap: 8px; }
+.js .filtres { display: flex; }
+.filtre { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); color: var(--encre-2); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.filtre .point { background: var(--f); }
+.filtre small { font-size: 12.5px; color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.filtre:hover { border-color: var(--trait-fort); color: var(--encre); }
+.filtre[aria-pressed="true"] { background: var(--plein); border-color: var(--plein); color: var(--plein-texte); }
+.filtre[aria-pressed="true"] small { color: inherit; opacity: .65; }
+.j-annee { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 32px; margin-top: 28px; }
+.j-annee h2 { position: sticky; top: calc(var(--barre) + 14px); align-self: start; padding-top: 15px; font-size: 12.5px; line-height: 1.4; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--encre-3); }
+.j-liste { border-top: 1px solid var(--trait); }
+.j { border-bottom: 1px solid var(--trait); scroll-margin-top: calc(var(--barre) + 16px); }
+.j summary { display: grid; grid-template-columns: 178px minmax(0, 1fr) auto; gap: 2px 20px; align-items: baseline; padding: 13px 6px; cursor: pointer; list-style: none; border-radius: 8px; transition: background .15s; }
+.j summary::-webkit-details-marker { display: none; }
+.j summary:hover { background: var(--creux); }
+.j[open] summary { background: none; }
+.j-dates { font-size: 13.5px; color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.j-role { font-size: 15.5px; font-weight: 600; }
+.j-org { display: block; font-size: 15px; color: var(--encre-2); }
+.j-fam { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--encre-3); white-space: nowrap; }
+.j-fam .point { background: var(--f); }
+.j-corps { display: grid; gap: 10px; max-width: 900px; padding: 2px 6px 20px 204px; font-size: 15.5px; color: var(--encre-2); }
+.journal .brouillon { margin-top: clamp(32px, 4.5vw, 52px); }
+@media (max-width: 800px) {
+  .retenues { grid-template-columns: 1fr; }
+  .retenues li:nth-child(2) { border-top: 0; }
+}
+@media (max-width: 700px) {
+  .j-annee { grid-template-columns: 1fr; }
+  .j-annee h2 { position: static; padding: 0 0 10px; }
+  .j summary { grid-template-columns: 1fr auto; }
+  .j-dates { grid-column: 1 / -1; }
+  .j-fam { font-size: 0; gap: 0; } .j-fam .point { width: 9px; height: 9px; }
+  .j-corps { padding-left: 6px; }
 }

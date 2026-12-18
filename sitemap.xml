@@ -10,6 +10,8 @@
   <url><loc>https://andesha.studio/en/arte-noir/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/arte-noir/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/arte-noir/"/></url>
   <url><loc>https://andesha.studio/apps/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/apps/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/apps/"/></url>
   <url><loc>https://andesha.studio/en/apps/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/apps/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/apps/"/></url>
+  <url><loc>https://andesha.studio/gestion-et-finance/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/gestion-et-finance/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/management-and-finance/"/></url>
+  <url><loc>https://andesha.studio/en/management-and-finance/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/gestion-et-finance/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/management-and-finance/"/></url>
   <url><loc>https://andesha.studio/mentions-legales/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/mentions-legales/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/legal/"/></url>
   <url><loc>https://andesha.studio/en/legal/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/mentions-legales/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/legal/"/></url>
   <url><loc>https://andesha.studio/confidentialite/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/confidentialite/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/privacy/"/></url>
@@ -18,4 +20,6 @@
   <url><loc>https://andesha.studio/en/credits/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/credits/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/credits/"/></url>
   <url><loc>https://andesha.studio/charte/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/charte/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/brand/"/></url>
   <url><loc>https://andesha.studio/en/brand/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/charte/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/brand/"/></url>
+  <url><loc>https://andesha.studio/portfolio/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/portfolio/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/portfolio/"/></url>
+  <url><loc>https://andesha.studio/en/portfolio/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://andesha.studio/portfolio/"/><xhtml:link rel="alternate" hreflang="en" href="https://andesha.studio/en/portfolio/"/></url>
 </urlset>
