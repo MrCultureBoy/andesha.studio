@@ -570,3 +570,53 @@ html[data-theme="nuit"] .monde[data-monde="gestion"] { color-scheme: dark; --fon
 .a-sommaire a:hover { border-color: var(--trait-fort); }
 .a-sommaire span { color: var(--encre-3); font-variant-numeric: tabular-nums; }
 .a-groupe { scroll-margin-top: 90px; }
+
+/* Articles gamifiés : barre de lecture, quiz, carnet. Gardé sobre. */
+.lecture-barre { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 60; pointer-events: none; }
+.lecture-barre i { display: block; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: 0 50%; transition: transform .12s linear; }
+.quiz { margin: 56px 0 8px; padding: 28px 28px 24px; border: 1px solid var(--trait); border-radius: 16px; background: var(--surface); }
+.quiz-tete h2 { font-size: 22px; letter-spacing: -.015em; margin: 6px 0 4px; }
+.quiz-aide { font-size: 14px; color: var(--encre-3); margin: 0; }
+.quiz-liste { list-style: none; counter-reset: q; padding: 0; margin: 22px 0 0; display: grid; gap: 22px; }
+.quiz-q { counter-increment: q; }
+.quiz-intitule { font-weight: 600; font-size: 16px; line-height: 1.45; margin: 0 0 10px; }
+.quiz-intitule::before { content: counter(q) ". "; color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.quiz-choix { display: grid; gap: 8px; }
+.quiz-rep { font: inherit; font-size: 15px; text-align: left; color: var(--encre); background: var(--fond); border: 1px solid var(--trait); border-radius: 10px; padding: 11px 14px 11px 40px; position: relative; cursor: pointer; transition: border-color .15s, background .15s; }
+.quiz-rep::before { content: ""; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border: 1.5px solid var(--trait-fort); border-radius: 50%; box-sizing: border-box; }
+.quiz-rep:hover:not(:disabled) { border-color: var(--trait-fort); }
+.quiz-rep:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.quiz-rep:disabled { cursor: default; color: var(--encre-3); }
+.quiz-rep.juste { color: var(--encre); border-color: var(--signal); background: color-mix(in srgb, var(--signal) 9%, var(--surface)); }
+.quiz-rep.juste::before { border: 0; background: var(--signal); -webkit-mask: none; content: "✓"; color: var(--surface); font-size: 10px; line-height: 14px; text-align: center; font-weight: 700; }
+.quiz-rep.faux { text-decoration: line-through; text-decoration-color: var(--encre-3); }
+.quiz-rep.faux::before { border-color: var(--encre-3); background: linear-gradient(45deg, transparent 45%, var(--encre-3) 45%, var(--encre-3) 55%, transparent 55%); }
+.quiz-expl { font-size: 14px; line-height: 1.55; color: var(--encre-2); margin: 10px 0 0; }
+.quiz-bilan { display: flex; gap: 20px; align-items: flex-start; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--trait); }
+.quiz-score { font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1; margin: 0; color: var(--signal-texte); font-variant-numeric: tabular-nums; }
+.quiz-mot { font-weight: 600; margin: 2px 0 4px; }
+.quiz-carnet { font-size: 14px; color: var(--encre-3); margin: 0; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 14px 0 0; font-size: 14px; }
+.quiz-actions a { color: var(--encre-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--trait-fort); }
+.quiz-encore { font: inherit; font-size: 14px; font-weight: 500; color: var(--encre); background: var(--fond); border: 1px solid var(--trait-fort); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.carnet { margin-top: 26px; max-width: 640px; padding: 20px 22px; border: 1px solid var(--trait); border-radius: 16px; background: var(--surface); scroll-margin-top: 90px; }
+.carnet-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.carnet-tete .sur { margin: 0; }
+.carnet-niveau { margin: 0; font-weight: 600; font-size: 15px; }
+.carnet-jauge { height: 6px; border-radius: 999px; background: var(--creux); margin: 12px 0 6px; overflow: hidden; }
+.carnet-jauge i { display: block; height: 100%; border-radius: inherit; background: var(--encre); }
+.carnet-suite { margin: 0; font-size: 13px; color: var(--encre-3); }
+.carnet-chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 0; }
+.carnet-chiffres div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.carnet-chiffres dt { font-size: 12px; color: var(--encre-3); }
+.carnet-chiffres dd { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.carnet-regle { margin: 14px 0 0; font-size: 12.5px; color: var(--encre-3); }
+.a-sommaire a.complet { border-color: var(--trait-fort); font-weight: 600; }
+.a-etat { color: var(--encre-2); font-weight: 500; }
+.articles a.a-lu .a-titre::after { content: " ✓"; color: var(--encre-3); font-weight: 500; }
+@media (max-width: 560px) {
+  .quiz { padding: 22px 18px 18px; margin-left: -4px; margin-right: -4px; }
+  .carnet-chiffres { grid-template-columns: repeat(2, 1fr); }
+  .quiz-bilan { flex-direction: column; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .lecture-barre i { transition: none; } }
