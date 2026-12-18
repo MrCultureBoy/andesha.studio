@@ -516,3 +516,52 @@ html[data-theme="nuit"] .monde[data-monde="gestion"] { color-scheme: dark; --fon
   .j-fam { font-size: 0; gap: 0; } .j-fam .point { width: 9px; height: 9px; }
   .j-corps { padding-left: 6px; }
 }
+
+/* ── Articles : une liste sobre, une page de lecture ── */
+.articles { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--trait); }
+.articles li { border-bottom: 1px solid var(--trait); }
+.articles a { display: grid; gap: 3px; padding: 14px 6px; border-radius: 8px; transition: background .15s; }
+.articles a:hover { background: var(--creux); }
+.a-titre { font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; }
+.a-chapo { font-size: 14.5px; color: var(--encre-2); max-width: 78ch; }
+.a-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--encre-3); }
+.a-monde { display: inline-flex; align-items: center; gap: 7px; }
+.a-monde .point, .a-groupe h2 .point, .a-vers .point { background: var(--c); }
+.a-lire { padding-top: clamp(32px, 4.5vw, 52px); padding-bottom: clamp(8px, 2vw, 16px); }
+.a-lire h2 { margin-top: 8px; font-size: clamp(19px, 2vw, 23px); line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+.page-articles .portfolio-tete { padding-bottom: 0; }
+.page-articles .portfolio-tete + .section { padding-top: clamp(28px, 4vw, 44px); padding-bottom: clamp(56px, 8vw, 96px); }
+.a-groupe + .a-groupe { margin-top: clamp(28px, 4vw, 44px); }
+.a-groupe h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.4; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--encre-3); }
+.a-groupe h2 a:hover { color: var(--encre); }
+.article { max-width: calc(70ch + 2 * var(--marge)); margin: 0 auto; padding: clamp(28px, 5vw, 56px) var(--marge) clamp(64px, 9vw, 104px); }
+.fil { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; color: var(--encre-3); }
+.fil a:hover { color: var(--encre); }
+.article-tete { margin-top: clamp(20px, 3vw, 32px); padding-bottom: 24px; border-bottom: 1px solid var(--trait); }
+.article-tete h1 { font-size: clamp(30px, 4vw, 44px); }
+.article-tete .chapo { margin-top: 16px; }
+.article-tete .a-meta { margin-top: 18px; }
+.article-tete .a-meta span + span::before { content: "·"; margin-right: 16px; }
+.article-tete .a-meta span:first-child { color: var(--encre-2); font-weight: 500; }
+.article-corps { margin-top: 28px; font-size: 17px; line-height: 1.68; color: var(--encre-2); }
+.article-corps > * + * { margin-top: 16px; }
+.article-corps h2 { margin-top: 40px; font-size: clamp(21px, 2.2vw, 25px); color: var(--encre); }
+.article-corps h3 { margin-top: 28px; font-size: 18px; font-weight: 600; color: var(--encre); }
+.article-corps strong { color: var(--encre); font-weight: 600; }
+.article-corps ul, .article-corps ol { display: grid; gap: 8px; padding-left: 22px; }
+.article-corps ul { list-style: none; padding-left: 0; }
+.article-corps ul li { position: relative; padding-left: 18px; }
+.article-corps ul li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); }
+.article-corps ol li::marker { color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.article-corps a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--trait-fort); text-underline-offset: 4px; }
+.article-corps a:hover { text-decoration-color: var(--encre); }
+.article-corps code { font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--creux); }
+.article-corps h2:last-of-type ~ ul { font-size: 14.5px; line-height: 1.55; }
+.article-pied { margin-top: clamp(40px, 6vw, 64px); display: grid; gap: 32px; }
+.a-vers { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); font-size: 17px; font-weight: 600; transition: border-color .15s; }
+.a-vers:hover { border-color: var(--trait-fort); }
+.a-vers span { display: grid; gap: 2px; margin-right: auto; }
+.a-vers small { font-size: 12.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--encre-3); }
+.a-voisins .sur { margin-bottom: 10px; }
+.insecable { white-space: nowrap; }
+@media (max-width: 560px) { .article-tete .a-meta span + span::before { content: none; } }

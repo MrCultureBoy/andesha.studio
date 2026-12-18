@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatiser le tri des e-mails avec n8n et l&#x27;IA : par où commencer · Andesha Studio</title>
+<meta name="description" content="Trier ses e-mails automatiquement avec n8n et un classement par IA : le principe, les étapes, la validation humaine, la licence et les données personnelles.">
+<link rel="canonical" href="https://andesha.studio/articles/automatiser-tri-emails-n8n/">
+<link rel="alternate" hreflang="fr" href="https://andesha.studio/articles/automatiser-tri-emails-n8n/"><link rel="alternate" hreflang="x-default" href="https://andesha.studio/articles/automatiser-tri-emails-n8n/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andesha Studio">
+<meta property="og:title" content="Automatiser le tri des e-mails avec n8n et l&#x27;IA : par où commencer · Andesha Studio">
+<meta property="og:description" content="Trier ses e-mails automatiquement avec n8n et un classement par IA : le principe, les étapes, la validation humaine, la licence et les données personnelles.">
+<meta property="og:url" content="https://andesha.studio/articles/automatiser-tri-emails-n8n/">
+<meta property="og:image" content="https://andesha.studio/assets/images/partage.png?v=9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F6F7">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('andesha-theme')==='nuit')document.documentElement.dataset.theme='nuit'}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Automatiser le tri des e-mails avec n8n et l'IA : par où commencer", "description": "Trier ses e-mails automatiquement avec n8n et un classement par IA : le principe, les étapes, la validation humaine, la licence et les données personnelles.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "fr-FR", "mainEntityOfPage": "https://andesha.studio/articles/automatiser-tri-emails-n8n/", "image": "https://andesha.studio/assets/images/partage.png", "author": {"@type": "Person", "name": "Helal Andesha", "url": "https://andesha.studio/"}, "publisher": {"@type": "Organization", "name": "Andesha Studio", "url": "https://andesha.studio/", "logo": {"@type": "ImageObject", "url": "https://andesha.studio/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://andesha.studio/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://andesha.studio/articles/"}, {"@type": "ListItem", "position": 3, "name": "Automatiser le tri des e-mails avec n8n et l'IA : par où commencer", "item": "https://andesha.studio/articles/automatiser-tri-emails-n8n/"}]}</script>
+</head>
+<body data-canal="arte">
+<a class="aller" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+    <nav class="onglets" aria-label="Canaux"><a class="onglet" data-canal="rt" data-vers="rt" href="/reims-talent/"><i class="point"></i>Reims Talent</a><a class="onglet" data-canal="creation" data-vers="creation" href="/creation-de-contenu/"><i class="point"></i>Création de contenu</a><a class="onglet" data-canal="arte" data-vers="arte" href="/arte-noir/" aria-current="page"><i class="point"></i>L&#x27;Arte Noir</a><a class="onglet" data-canal="apps" data-vers="apps" href="/apps/"><i class="point"></i>Apps</a><a class="onglet" data-canal="gestion" data-vers="gestion" href="/gestion-et-finance/"><i class="point"></i>Gestion et finance</a></nav>
+    <div class="outils">
+      <a class="outil" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+      <button class="outil theme" type="button" aria-label="Changer de thème (clair ou sombre)" title="Changer de thème (clair ou sombre)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+      <a class="bouton petit plein" href="/#contact">Contact</a>
+    </div>
+  </div>
+</header>
+<main id="contenu" class="article">
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/articles/">Articles</a><span>/</span><a href="/arte-noir/">L&#x27;Arte Noir</a></nav>
+<header class="article-tete">
+  <h1>Automatiser le tri des <span class="insecable">e-mails</span> avec n8n et l&#x27;IA : par où commencer</h1>
+  <p class="chapo">Trier une boîte mail prend du temps chaque jour. Avec n8n et un peu d&#x27;IA, on peut ranger les messages, préparer des brouillons et ne garder pour soi que les décisions. Voici par où commencer.</p>
+  <p class="a-meta"><span>Helal Andesha</span><span><time datetime="2026-12-18">18 décembre 2026</time></span><span>3 min de lecture</span></p>
+</header>
+<div class="article-corps"><p>Dans une petite entreprise, une association ou un lieu, la boîte mail mélange tout : demandes de devis, factures, questions pratiques, prospection, messages personnels. Les trier à la main prend du temps chaque jour. C'est un bon premier chantier d'automatisation : le gain se voit tout de suite, et le risque reste faible si l'on garde la main sur les réponses.</p>
+<h2>Le principe en une phrase</h2>
+<p>Chaque nouveau message est lu, rangé dans une catégorie, puis traité selon cette catégorie : une étiquette, un brouillon de réponse, une alerte, un enregistrement dans un tableau.</p>
+<h2>Pourquoi n8n</h2>
+<p><a href="https://docs.n8n.io/" rel="noopener">n8n</a> est un outil qui relie des services entre eux sous forme de « workflows » : une suite de blocs, appelés nœuds, qu'on assemble à l'écran. Il sait lire une boîte Gmail grâce à son <a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger/" rel="noopener">déclencheur Gmail</a>, et il propose des <a href="https://docs.n8n.io/advanced-ai/" rel="noopener">nœuds d'IA</a>, dont un <a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/" rel="noopener">classifieur de texte</a> qui range un texte dans des catégories que vous définissez.</p>
+<p>n8n peut s'utiliser en ligne, ou s'installer sur votre propre serveur. Dans ce second cas, les données restent chez vous.</p>
+<h2>Les étapes</h2>
+<h3>1. Lister ses catégories</h3>
+<p>Avant tout outil, prenez une semaine de messages et classez-les à la main. Cinq ou six catégories suffisent, par exemple :</p>
+<ul><li>demande de devis ;</li><li>facture ou paiement ;</li><li>question pratique ;</li><li>prospection reçue ;</li><li>partenaire ou client existant ;</li><li>autre.</li></ul>
+<p>Pour chaque catégorie, notez ce que vous faites d'habitude. C'est ce geste que l'on va automatiser.</p>
+<h3>2. Construire le workflow</h3>
+<p>Un premier workflow tient en quatre nœuds :</p>
+<ol><li><strong>le déclencheur</strong> : un nouveau message arrive ;</li><li><strong>le classement</strong> : l'IA lit l'objet et le texte, et choisit une catégorie ;</li><li><strong>l'aiguillage</strong> : selon la catégorie, le message part sur une branche ;</li><li><strong>l'action</strong> : poser une étiquette, préparer un brouillon, prévenir la bonne personne, ou ajouter une ligne dans un tableau.</li></ol>
+<h3>3. Laisser l'humain décider</h3>
+<p>La règle que je recommande : l'automatisation <strong>prépare</strong>, l'humain <strong>envoie</strong>. Un brouillon de réponse attend dans la boîte, il ne part pas tout seul. Une facture est rangée, elle n'est pas payée. Les erreurs de classement arrivent ; tant qu'un humain valide, elles ne coûtent rien.</p>
+<h3>4. Mesurer, puis élargir</h3>
+<p>Pendant deux semaines, notez les erreurs de classement. Ajustez les descriptions des catégories, ajoutez des exemples. Une fois le tri fiable, on peut ajouter d'autres gestes : relancer une demande restée sans réponse, résumer chaque soir les messages importants.</p>
+<h2>Deux points à vérifier avant de commencer</h2>
+<h3>La licence de n8n</h3>
+<p>n8n n'est pas un logiciel libre au sens strict : il est distribué sous sa propre <a href="https://docs.n8n.io/sustainable-use-license/" rel="noopener">licence d'usage durable</a> (Sustainable Use License). La version installée chez soi est gratuite pour un usage interne : quand ce sont vous et votre équipe qui créez les workflows. Une licence commerciale devient nécessaire dans certains cas, notamment pour héberger n8n pour d'autres ou le revendre comme un service. Lisez la licence avant de choisir comment l'installer.</p>
+<h3>Les données personnelles</h3>
+<p>Un e-mail contient des données personnelles : noms, adresses, parfois bien plus. Si un service d'IA extérieur lit vos messages, ces données sortent de votre boîte. Vérifiez où elles vont, ce que le fournisseur en fait, et informez vos correspondants si nécessaire. La <a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees" rel="noopener">CNIL</a> explique les règles du RGPD.</p>
+<h2>Ce qu'on y gagne</h2>
+<p>Un tri automatique ne remplace pas la lecture : il la rend plus rapide. On ouvre sa boîte et l'on trouve les devis à traiter en premier, les factures à leur place, et des brouillons prêts pour les questions simples.</p>
+<p>L'automatisation des tâches répétitives est l'un des métiers de <a href="/arte-noir/">L'Arte Noir</a>. Vous voulez en parler ? <a href="/#contact">Écrivez-moi</a>.</p></div>
+<footer class="article-pied">
+  <a class="a-vers v-arte" href="/arte-noir/"><i class="point"></i><span><small>Le monde de cet article</small>L&#x27;Arte Noir</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <aside class="a-voisins"><p class="sur">Dans le même monde</p><ul class="articles"><li><a href="/articles/espace-vip-salon/"><span class="a-titre">Accueillir les invités d&#x27;un salon : ce que m&#x27;a appris l&#x27;espace VIP du Game&#x27;in Reims</span><span class="a-chapo">Les 21 et 22 novembre 2026, j&#x27;étais dans l&#x27;équipe d&#x27;organisation du Game&#x27;in Reims, au Parc des expositions. J&#x27;y tenais l&#x27;espace VIP et les dédicaces. Voici ce que j&#x27;en retiens.</span><span class="a-meta"><span>2 min de lecture</span></span></a></li></ul></aside>
+</footer>
+</main>
+<footer class="pied">
+  <div class="bande" aria-hidden="true"></div>
+  <div class="pied-dedans">
+    <div class="pied-marque">
+      <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+      <p>© 2026 Helal ANDESHA EI · Reims</p>
+      <p><a href="mailto:helal@andesha.fr">helal@andesha.fr</a></p>
+    </div>
+    <nav aria-label="Canaux"><p class="sur">Canaux</p><ul><li><a data-vers="rt" href="/reims-talent/">Reims Talent</a></li><li><a data-vers="creation" href="/creation-de-contenu/">Création de contenu</a></li><li><a data-vers="arte" href="/arte-noir/">L&#x27;Arte Noir</a></li><li><a data-vers="apps" href="/apps/">Apps</a></li><li><a data-vers="gestion" href="/gestion-et-finance/">Gestion et finance</a></li></ul></nav>
+    <nav aria-label="Informations"><p class="sur">Informations</p><ul><li><a href="/articles/">Articles</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/credits/">Crédits</a></li><li><a href="/charte/">Charte graphique</a></li></ul></nav>
+  </div>
+</footer>
+<script src="/assets/site.js?v=9" defer></script>
+</body>
+</html>
