@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recevoir ses chiffres chaque semaine, sans les chercher · Andesha Studio</title>
+<meta name="description" content="Un rapport qui arrive seul chaque lundi : choisir ses chiffres, programmer le workflow dans n8n, éviter les pièges du fuseau horaire et des alertes.">
+<link rel="canonical" href="https://andesha.studio/articles/reporting-automatique/">
+<link rel="alternate" hreflang="fr" href="https://andesha.studio/articles/reporting-automatique/"><link rel="alternate" hreflang="x-default" href="https://andesha.studio/articles/reporting-automatique/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andesha Studio">
+<meta property="og:title" content="Recevoir ses chiffres chaque semaine, sans les chercher · Andesha Studio">
+<meta property="og:description" content="Un rapport qui arrive seul chaque lundi : choisir ses chiffres, programmer le workflow dans n8n, éviter les pièges du fuseau horaire et des alertes.">
+<meta property="og:url" content="https://andesha.studio/articles/reporting-automatique/">
+<meta property="og:image" content="https://andesha.studio/assets/images/partage.png?v=9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F6F7">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('andesha-theme')==='nuit')document.documentElement.dataset.theme='nuit'}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Recevoir ses chiffres chaque semaine, sans les chercher", "description": "Un rapport qui arrive seul chaque lundi : choisir ses chiffres, programmer le workflow dans n8n, éviter les pièges du fuseau horaire et des alertes.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "fr-FR", "mainEntityOfPage": "https://andesha.studio/articles/reporting-automatique/", "image": "https://andesha.studio/assets/images/partage.png", "author": {"@type": "Person", "name": "Helal Andesha", "url": "https://andesha.studio/"}, "publisher": {"@type": "Organization", "name": "Andesha Studio", "url": "https://andesha.studio/", "logo": {"@type": "ImageObject", "url": "https://andesha.studio/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://andesha.studio/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://andesha.studio/articles/"}, {"@type": "ListItem", "position": 3, "name": "Recevoir ses chiffres chaque semaine, sans les chercher", "item": "https://andesha.studio/articles/reporting-automatique/"}]}</script>
+</head>
+<body data-canal="arte">
+<a class="aller" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+    <nav class="onglets" aria-label="Canaux"><a class="onglet" data-canal="rt" data-vers="rt" href="/reims-talent/"><i class="point"></i>Reims Talent</a><a class="onglet" data-canal="creation" data-vers="creation" href="/creation-de-contenu/"><i class="point"></i>Création de contenu</a><a class="onglet" data-canal="arte" data-vers="arte" href="/arte-noir/" aria-current="page"><i class="point"></i>L&#x27;Arte Noir</a><a class="onglet" data-canal="apps" data-vers="apps" href="/apps/"><i class="point"></i>Apps</a><a class="onglet" data-canal="gestion" data-vers="gestion" href="/gestion-et-finance/"><i class="point"></i>Gestion et finance</a></nav>
+    <div class="outils">
+      <a class="outil" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+      <button class="outil theme" type="button" aria-label="Changer de thème (clair ou sombre)" title="Changer de thème (clair ou sombre)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+      <a class="bouton petit plein" href="/#contact">Contact</a>
+    </div>
+  </div>
+</header>
+<main id="contenu" class="article">
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/articles/">Articles</a><span>/</span><a href="/arte-noir/">L&#x27;Arte Noir</a></nav>
+<header class="article-tete">
+  <h1>Recevoir ses chiffres chaque semaine, sans les chercher</h1>
+  <p class="chapo">Chercher ses chiffres dans trois outils chaque semaine, c&#x27;est du temps perdu et des oublis. Un rapport automatique les rassemble et les envoie là où vous travaillez déjà. Voici comment le construire.</p>
+  <p class="a-meta"><span>Helal Andesha</span><span><time datetime="2026-12-18">18 décembre 2026</time></span><span>4 min de lecture</span></p>
+</header>
+<div class="article-corps"><p>Ventes, demandes reçues, factures en attente, abonnés gagnés : les chiffres d'une petite structure sont souvent éparpillés. Un tableur ici, une boutique en ligne là, une boîte mail ailleurs. Résultat, on les regarde quand on y pense, c'est-à-dire rarement. Un rapport automatique renverse la logique : ce sont les chiffres qui viennent à vous, à heure fixe.</p>
+<h2>Étape 1 : choisir peu de chiffres</h2>
+<p>Un rapport que personne ne lit ne sert à rien. Avant tout outil, choisissez cinq chiffres au plus, ceux qui changent vos décisions de la semaine. Pour chacun, notez trois choses :</p>
+<ul><li><strong>où il se trouve</strong> : quel outil, quel onglet, quelle colonne ;</li><li><strong>comment il se calcule</strong> : un total, une moyenne, un nombre de lignes ;</li><li><strong>à quoi le comparer</strong> : la semaine précédente, un objectif, un seuil.</li></ul>
+<p>Si vous hésitez sur le choix, l'article <a href="/articles/cinq-chiffres-a-suivre/">Cinq chiffres à suivre dans une petite activité</a> donne des pistes.</p>
+<h2>Étape 2 : choisir le jour, l'heure et le canal</h2>
+<p>Le bon moment est celui où l'on prend les décisions. Pour beaucoup d'équipes, c'est le lundi matin. Le bon canal est celui que l'équipe ouvre déjà : un e-mail, Slack, Lark. Évitez de créer un nouvel endroit à consulter.</p>
+<h2>Étape 3 : construire le workflow</h2>
+<p>Dans n8n, un rapport hebdomadaire tient en quatre temps.</p>
+<h3>1. Le déclencheur programmé</h3>
+<p>Le nœud <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/" rel="noopener">Schedule Trigger</a> lance un workflow à intervalles fixes, comme l'utilitaire Cron des systèmes Unix. On choisit un rythme : toutes les N secondes, minutes ou heures, tous les N jours, toutes les N semaines à des jours choisis, tous les N mois à une date donnée, ou une expression cron personnalisée. Pour un rapport du lundi, le mode « semaines » suffit : une semaine, le lundi, à l'heure voulue.</p>
+<p>On peut aussi ajouter plusieurs règles au même nœud, par exemple un rapport le lundi et un point plus court le jeudi.</p>
+<h3>2. La collecte</h3>
+<p>Chaque source devient un nœud. Si vos chiffres vivent dans un tableau Google Sheets, le <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations/" rel="noopener">nœud Google Sheets</a> sait lire des lignes. Pour d'autres outils, n8n propose des nœuds dédiés ou un appel direct à leur API.</p>
+<h3>3. Le calcul et la mise en forme</h3>
+<p>On additionne, on compare à la semaine précédente, on signale ce qui bouge. Puis on écrit le message : un titre, une ligne par chiffre, et l'écart avec la semaine d'avant. Gardez une présentation identique d'une semaine à l'autre. L'œil repère vite ce qui change quand la forme ne bouge pas.</p>
+<h3>4. L'envoi</h3>
+<p>Pour un e-mail, le nœud <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sendemail/" rel="noopener">Send Email</a> passe par un serveur SMTP. Il accepte un texte simple, du HTML, ou les deux, et peut joindre des fichiers. Pour Slack ou Lark, un dernier nœud publie le message dans le bon canal, par un nœud dédié quand il existe ou par l'API de l'outil.</p>
+<h2>Les pièges que j'évite</h2>
+<h3>Le fuseau horaire</h3>
+<p>C'est le premier réglage à vérifier. D'après la documentation du Schedule Trigger, n8n utilise le fuseau du workflow s'il est réglé, sinon celui de l'instance. Sur une installation chez soi, le fuseau par défaut est celui de New York. Sans réglage, votre rapport « de 8 h » peut donc arriver en plein après-midi. Réglez le fuseau Europe/Paris dans les paramètres du workflow ou de l'instance.</p>
+<h3>Le workflow non publié</h3>
+<p>La documentation le rappelle : un workflow déclenché par le Schedule Trigger doit être enregistré et publié. Un workflow testé à la main mais jamais publié ne partira pas tout seul.</p>
+<h3>Les fins de mois</h3>
+<p>En mode mensuel, un rapport réglé sur le 31 ne part pas les mois qui n'ont pas de 31. Pour un rapport de fin de mois, choisissez plutôt le premier jour du mois suivant.</p>
+<h2>Aller plus loin : les alertes</h2>
+<p>Un rapport dit ce qui s'est passé. Une alerte dit ce qui se passe. Le même principe sert aux deux : un Schedule Trigger qui tourne plus souvent, par exemple toutes les heures, vérifie un seuil et n'envoie un message que s'il est franchi. Un stock qui passe sous un minimum, une facture qui dépasse sa date d'échéance, un formulaire resté sans réponse depuis deux jours.</p>
+<p>Une règle simple : une alerte doit appeler une action. Si personne ne sait quoi faire en la recevant, c'est un chiffre de plus pour le rapport, pas une alerte.</p>
+<h2>Vérifier avant de laisser tourner</h2>
+<ol><li>Lancez le workflow à la main et comparez chaque chiffre avec la source.</li><li>Envoyez les premiers rapports à vous seul, pendant deux ou trois semaines.</li><li>Demandez à l'équipe ce qu'elle lit vraiment, et retirez le reste.</li><li>Notez dans un document où chaque chiffre est pris. Le jour où une colonne change de nom, vous saurez quoi corriger.</li></ol>
+<h2>Ce que propose L'Arte Noir</h2>
+<p>Le reporting automatique fait partie de l'offre d'automatisation de <a href="/arte-noir/">L'Arte Noir</a> : tableaux de bord, rapports envoyés sur Slack, Lark ou par e-mail, et alertes. Décrivez les chiffres que vous cherchez chaque semaine, on regarde ensemble comment les faire venir à vous. <a href="/#contact">Écrivez-moi</a>.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/" rel="noopener">Schedule Trigger</a>, documentation de n8n</li><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations/" rel="noopener">Sheet Within Document operations</a>, documentation de n8n</li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sendemail/" rel="noopener">Send Email</a>, documentation de n8n</li></ul></div>
+<footer class="article-pied">
+  <a class="a-vers v-arte" href="/arte-noir/"><i class="point"></i><span><small>Le monde de cet article</small>L&#x27;Arte Noir</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <aside class="a-voisins"><p class="sur">Dans le même monde</p><ul class="articles"><li><a href="/articles/veille-concurrentielle/"><span class="a-titre">Une veille concurrentielle automatique, sans y passer ses journées</span><span class="a-chapo">Suivre ce que publient ses concurrents prend vite une heure par jour, puis on arrête. Une veille automatique rassemble les nouveautés et vous les envoie triées, une fois par semaine. Voici comment la monter proprement.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li><li><a href="/articles/traduction-glossaire-marque/"><span class="a-titre">Traduire avec un glossaire de marque</span><span class="a-chapo">La traduction automatique va vite, mais elle traduit aussi ce qui ne devrait pas l&#x27;être : le nom d&#x27;une offre, un terme maison, une formule de marque. Un glossaire règle ce problème. Voici comment le construire et l&#x27;utiliser.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li><li><a href="/articles/securite-evenement/"><span class="a-titre">Sécurité d&#x27;un événement : les points à anticiper</span><span class="a-chapo">La sécurité d&#x27;un événement ne se règle pas le jour J. Elle commence avec la déclaration en mairie, des semaines avant, et se construit à partir du nombre de personnes attendues et du lieu. Voici les points à anticiper, sources officielles à l&#x27;appui.</span><span class="a-meta"><span>5 min de lecture</span></span></a></li></ul></aside>
+</footer>
+</main>
+<footer class="pied">
+  <div class="bande" aria-hidden="true"></div>
+  <div class="pied-dedans">
+    <div class="pied-marque">
+      <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+      <p>© 2026 Helal ANDESHA EI · Reims</p>
+      <p><a href="mailto:helal@andesha.fr">helal@andesha.fr</a></p>
+    </div>
+    <nav aria-label="Canaux"><p class="sur">Canaux</p><ul><li><a data-vers="rt" href="/reims-talent/">Reims Talent</a></li><li><a data-vers="creation" href="/creation-de-contenu/">Création de contenu</a></li><li><a data-vers="arte" href="/arte-noir/">L&#x27;Arte Noir</a></li><li><a data-vers="apps" href="/apps/">Apps</a></li><li><a data-vers="gestion" href="/gestion-et-finance/">Gestion et finance</a></li></ul></nav>
+    <nav aria-label="Informations"><p class="sur">Informations</p><ul><li><a href="/articles/">Articles</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/credits/">Crédits</a></li><li><a href="/charte/">Charte graphique</a></li></ul></nav>
+  </div>
+</footer>
+<script src="/assets/site.js?v=9" defer></script>
+</body>
+</html>

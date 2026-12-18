@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les webhooks expliqués simplement · Andesha Studio</title>
+<meta name="description" content="Un webhook, c&#x27;est un outil qui en prévient un autre dès qu&#x27;un événement arrive. Le principe, l&#x27;exemple du nœud Webhook de n8n et les réglages de sécurité.">
+<link rel="canonical" href="https://andesha.studio/articles/webhooks-expliques/">
+<link rel="alternate" hreflang="fr" href="https://andesha.studio/articles/webhooks-expliques/"><link rel="alternate" hreflang="x-default" href="https://andesha.studio/articles/webhooks-expliques/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andesha Studio">
+<meta property="og:title" content="Les webhooks expliqués simplement · Andesha Studio">
+<meta property="og:description" content="Un webhook, c&#x27;est un outil qui en prévient un autre dès qu&#x27;un événement arrive. Le principe, l&#x27;exemple du nœud Webhook de n8n et les réglages de sécurité.">
+<meta property="og:url" content="https://andesha.studio/articles/webhooks-expliques/">
+<meta property="og:image" content="https://andesha.studio/assets/images/partage.png?v=9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F6F7">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('andesha-theme')==='nuit')document.documentElement.dataset.theme='nuit'}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Les webhooks expliqués simplement", "description": "Un webhook, c'est un outil qui en prévient un autre dès qu'un événement arrive. Le principe, l'exemple du nœud Webhook de n8n et les réglages de sécurité.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "fr-FR", "mainEntityOfPage": "https://andesha.studio/articles/webhooks-expliques/", "image": "https://andesha.studio/assets/images/partage.png", "author": {"@type": "Person", "name": "Helal Andesha", "url": "https://andesha.studio/"}, "publisher": {"@type": "Organization", "name": "Andesha Studio", "url": "https://andesha.studio/", "logo": {"@type": "ImageObject", "url": "https://andesha.studio/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://andesha.studio/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://andesha.studio/articles/"}, {"@type": "ListItem", "position": 3, "name": "Les webhooks expliqués simplement", "item": "https://andesha.studio/articles/webhooks-expliques/"}]}</script>
+</head>
+<body data-canal="arte">
+<a class="aller" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+    <nav class="onglets" aria-label="Canaux"><a class="onglet" data-canal="rt" data-vers="rt" href="/reims-talent/"><i class="point"></i>Reims Talent</a><a class="onglet" data-canal="creation" data-vers="creation" href="/creation-de-contenu/"><i class="point"></i>Création de contenu</a><a class="onglet" data-canal="arte" data-vers="arte" href="/arte-noir/" aria-current="page"><i class="point"></i>L&#x27;Arte Noir</a><a class="onglet" data-canal="apps" data-vers="apps" href="/apps/"><i class="point"></i>Apps</a><a class="onglet" data-canal="gestion" data-vers="gestion" href="/gestion-et-finance/"><i class="point"></i>Gestion et finance</a></nav>
+    <div class="outils">
+      <a class="outil" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+      <button class="outil theme" type="button" aria-label="Changer de thème (clair ou sombre)" title="Changer de thème (clair ou sombre)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+      <a class="bouton petit plein" href="/#contact">Contact</a>
+    </div>
+  </div>
+</header>
+<main id="contenu" class="article">
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/articles/">Articles</a><span>/</span><a href="/arte-noir/">L&#x27;Arte Noir</a></nav>
+<header class="article-tete">
+  <h1>Les webhooks expliqués simplement</h1>
+  <p class="chapo">Le mot revient dans toutes les documentations d&#x27;outils en ligne, rarement expliqué. Un webhook est pourtant une idée simple : au lieu d&#x27;aller vérifier, on est prévenu. Voici le principe, puis la façon de s&#x27;en servir sans ouvrir de porte dérobée.</p>
+  <p class="a-meta"><span>Helal Andesha</span><span><time datetime="2026-12-18">18 décembre 2026</time></span><span>4 min de lecture</span></p>
+</header>
+<div class="article-corps"><p>Deux outils doivent se parler. Une boutique en ligne reçoit une commande, et votre tableau de suivi doit le savoir. Un formulaire est rempli, et votre fichier clients doit se mettre à jour. Il y a deux façons de faire.</p>
+<h2>Aller voir, ou être prévenu</h2>
+<p><strong>La première façon consiste à aller vérifier.</strong> Toutes les dix minutes, votre automatisation demande à la boutique : « Y a-t-il une nouvelle commande ? » La plupart du temps, la réponse est non. C'est comme ouvrir sa boîte aux lettres toutes les dix minutes pour voir si le facteur est passé.</p>
+<p><strong>La seconde consiste à être prévenu.</strong> La boutique sonne à votre porte au moment où la commande arrive. Pas de vérification inutile, pas de délai. C'est ça, un webhook : une adresse web que vous donnez à un outil, et que cet outil appelle dès qu'un événement se produit, en envoyant les informations utiles.</p>
+<p>Dans les réglages d'un outil, cela prend souvent la forme d'un champ où l'on colle une adresse, et d'une liste d'événements à choisir : nouvelle commande, nouveau contact, paiement reçu.</p>
+<h2>Un exemple concret avec n8n</h2>
+<p>Dans n8n, le <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/" rel="noopener">nœud Webhook</a> est un déclencheur. Il fournit l'adresse à donner à l'autre outil, reçoit les données quand un événement arrive, et lance le workflow.</p>
+<h3>Deux adresses : test et production</h3>
+<p>Le nœud donne deux adresses.</p>
+<ul><li><strong>L'adresse de test</strong> n'écoute que lorsque vous le demandez dans l'éditeur, en cliquant sur « Listen for Test Event » ou en lançant le workflow. Les données reçues s'affichent alors à l'écran. C'est l'adresse à utiliser pendant la construction.</li><li><strong>L'adresse de production</strong> est active quand le workflow est publié. Les données ne s'affichent plus dans l'éditeur, mais chaque exécution se retrouve dans l'onglet « Executions ».</li></ul>
+<p>Un piège classique consiste à laisser l'adresse de test dans l'outil d'origine. Le workflow marche pendant les essais, puis plus rien. Avant la mise en service, remplacez-la par l'adresse de production.</p>
+<h3>La méthode</h3>
+<p>Le nœud accepte les méthodes HTTP DELETE, GET, HEAD, PATCH, POST et PUT. Prenez celle qu'indique la documentation de l'outil qui envoie les données. Pour envoyer des informations, c'est le plus souvent POST.</p>
+<h3>La réponse</h3>
+<p>L'outil qui appelle attend une réponse. Le nœud Webhook peut répondre :</p>
+<ul><li><strong>tout de suite</strong>, avec un message indiquant que le workflow a démarré ;</li><li><strong>quand le dernier nœud a fini</strong>, avec le résultat ;</li><li><strong>à l'aide du nœud Respond to Webhook</strong>, placé où vous voulez dans le workflow, pour choisir précisément ce qu'on renvoie ;</li><li><strong>en continu</strong>, en streaming.</li></ul>
+<p>Pour un simple enregistrement, la réponse immédiate suffit. Si l'outil d'origine a besoin d'un résultat, par exemple un numéro de dossier, utilisez Respond to Webhook.</p>
+<h3>La taille</h3>
+<p>La charge maximale acceptée est de 16 Mo. Sur une installation chez soi, ce plafond se règle avec la variable N8N_PAYLOAD_SIZE_MAX. Pour des fichiers lourds, il vaut mieux envoyer un lien que le fichier lui-même.</p>
+<h2>Sécuriser un webhook</h2>
+<p>Une adresse de webhook est une porte d'entrée. Toute personne qui la connaît peut y envoyer des données, et donc lancer votre workflow. Quelques réglages réduisent ce risque.</p>
+<ol><li><strong>Activez une authentification.</strong> Le nœud propose Basic Auth (identifiant et mot de passe), une authentification par en-tête, JWT, ou l'authentification des utilisateurs n8n. Choisissez celle que l'outil d'origine sait envoyer. L'option « aucune » ne devrait servir qu'aux essais.</li><li><strong>Limitez les adresses IP.</strong> Le nœud permet une liste blanche d'adresses IP autorisées. Si l'outil d'origine publie les adresses d'où partent ses appels, renseignez-les.</li><li><strong>Ne diffusez pas l'adresse.</strong> Ni dans un document partagé, ni dans une capture d'écran. Traitez-la comme un mot de passe.</li><li><strong>Vérifiez les données reçues.</strong> Un champ vide, un format inattendu : ajoutez une étape qui contrôle avant d'écrire quoi que ce soit.</li><li><strong>Relisez les exécutions</strong> de temps en temps. Des appels que vous n'attendiez pas sont un signal.</li></ol>
+<h2>Les webhooks au quotidien</h2>
+<p>Une fois le principe compris, on en voit partout :</p>
+<ul><li>un formulaire de site qui remplit un fichier clients, comme dans <a href="/articles/formulaire-vers-crm/">Relier un formulaire à son fichier clients</a> ;</li><li>une boutique qui prévient l'équipe à chaque commande ;</li><li>un outil de paiement qui signale une transaction ;</li><li>un workflow mis en pause qui attend qu'une personne clique sur un lien pour reprendre. Le nœud Wait de n8n sait reprendre sur un appel de webhook, avec une adresse propre à chaque exécution. C'est la base de la <a href="/articles/validation-humaine/">validation humaine</a>.</li></ul>
+<h2>Ce que propose L'Arte Noir</h2>
+<p>Les webhooks et le temps réel font partie des workflows n8n que construit <a href="/arte-noir/">L'Arte Noir</a>, avec les connecteurs entre vos outils. Vous avez deux outils qui devraient se parler ? <a href="/#contact">Écrivez-moi</a>.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/" rel="noopener">Webhook</a>, documentation de n8n</li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/" rel="noopener">Wait</a>, documentation de n8n</li></ul></div>
+<footer class="article-pied">
+  <a class="a-vers v-arte" href="/arte-noir/"><i class="point"></i><span><small>Le monde de cet article</small>L&#x27;Arte Noir</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <aside class="a-voisins"><p class="sur">Dans le même monde</p><ul class="articles"><li><a href="/articles/veille-concurrentielle/"><span class="a-titre">Une veille concurrentielle automatique, sans y passer ses journées</span><span class="a-chapo">Suivre ce que publient ses concurrents prend vite une heure par jour, puis on arrête. Une veille automatique rassemble les nouveautés et vous les envoie triées, une fois par semaine. Voici comment la monter proprement.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li><li><a href="/articles/traduction-glossaire-marque/"><span class="a-titre">Traduire avec un glossaire de marque</span><span class="a-chapo">La traduction automatique va vite, mais elle traduit aussi ce qui ne devrait pas l&#x27;être : le nom d&#x27;une offre, un terme maison, une formule de marque. Un glossaire règle ce problème. Voici comment le construire et l&#x27;utiliser.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li><li><a href="/articles/securite-evenement/"><span class="a-titre">Sécurité d&#x27;un événement : les points à anticiper</span><span class="a-chapo">La sécurité d&#x27;un événement ne se règle pas le jour J. Elle commence avec la déclaration en mairie, des semaines avant, et se construit à partir du nombre de personnes attendues et du lieu. Voici les points à anticiper, sources officielles à l&#x27;appui.</span><span class="a-meta"><span>5 min de lecture</span></span></a></li></ul></aside>
+</footer>
+</main>
+<footer class="pied">
+  <div class="bande" aria-hidden="true"></div>
+  <div class="pied-dedans">
+    <div class="pied-marque">
+      <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+      <p>© 2026 Helal ANDESHA EI · Reims</p>
+      <p><a href="mailto:helal@andesha.fr">helal@andesha.fr</a></p>
+    </div>
+    <nav aria-label="Canaux"><p class="sur">Canaux</p><ul><li><a data-vers="rt" href="/reims-talent/">Reims Talent</a></li><li><a data-vers="creation" href="/creation-de-contenu/">Création de contenu</a></li><li><a data-vers="arte" href="/arte-noir/">L&#x27;Arte Noir</a></li><li><a data-vers="apps" href="/apps/">Apps</a></li><li><a data-vers="gestion" href="/gestion-et-finance/">Gestion et finance</a></li></ul></nav>
+    <nav aria-label="Informations"><p class="sur">Informations</p><ul><li><a href="/articles/">Articles</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/credits/">Crédits</a></li><li><a href="/charte/">Charte graphique</a></li></ul></nav>
+  </div>
+</footer>
+<script src="/assets/site.js?v=9" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le bon volume sonore d&#x27;une vidéo pour les réseaux · Andesha Studio</title>
+<meta name="description" content="LUFS, crête vraie, normalisation : ce que disent la norme EBU R 128 et l&#x27;UIT, ce que font les plateformes, et comment je règle mes films à −14 LUFS.">
+<link rel="canonical" href="https://andesha.studio/articles/volume-sonore-video/">
+<link rel="alternate" hreflang="fr" href="https://andesha.studio/articles/volume-sonore-video/"><link rel="alternate" hreflang="x-default" href="https://andesha.studio/articles/volume-sonore-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Andesha Studio">
+<meta property="og:title" content="Le bon volume sonore d&#x27;une vidéo pour les réseaux · Andesha Studio">
+<meta property="og:description" content="LUFS, crête vraie, normalisation : ce que disent la norme EBU R 128 et l&#x27;UIT, ce que font les plateformes, et comment je règle mes films à −14 LUFS.">
+<meta property="og:url" content="https://andesha.studio/articles/volume-sonore-video/">
+<meta property="og:image" content="https://andesha.studio/assets/images/partage.png?v=9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F6F7">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('andesha-theme')==='nuit')document.documentElement.dataset.theme='nuit'}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Le bon volume sonore d'une vidéo pour les réseaux", "description": "LUFS, crête vraie, normalisation : ce que disent la norme EBU R 128 et l'UIT, ce que font les plateformes, et comment je règle mes films à −14 LUFS.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "fr-FR", "mainEntityOfPage": "https://andesha.studio/articles/volume-sonore-video/", "image": "https://andesha.studio/assets/images/partage.png", "author": {"@type": "Person", "name": "Helal Andesha", "url": "https://andesha.studio/"}, "publisher": {"@type": "Organization", "name": "Andesha Studio", "url": "https://andesha.studio/", "logo": {"@type": "ImageObject", "url": "https://andesha.studio/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://andesha.studio/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://andesha.studio/articles/"}, {"@type": "ListItem", "position": 3, "name": "Le bon volume sonore d'une vidéo pour les réseaux", "item": "https://andesha.studio/articles/volume-sonore-video/"}]}</script>
+</head>
+<body data-canal="creation">
+<a class="aller" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+    <nav class="onglets" aria-label="Canaux"><a class="onglet" data-canal="rt" data-vers="rt" href="/reims-talent/"><i class="point"></i>Reims Talent</a><a class="onglet" data-canal="creation" data-vers="creation" href="/creation-de-contenu/" aria-current="page"><i class="point"></i>Création de contenu</a><a class="onglet" data-canal="arte" data-vers="arte" href="/arte-noir/"><i class="point"></i>L&#x27;Arte Noir</a><a class="onglet" data-canal="apps" data-vers="apps" href="/apps/"><i class="point"></i>Apps</a><a class="onglet" data-canal="gestion" data-vers="gestion" href="/gestion-et-finance/"><i class="point"></i>Gestion et finance</a></nav>
+    <div class="outils">
+      <a class="outil" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+      <button class="outil theme" type="button" aria-label="Changer de thème (clair ou sombre)" title="Changer de thème (clair ou sombre)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+      <a class="bouton petit plein" href="/#contact">Contact</a>
+    </div>
+  </div>
+</header>
+<main id="contenu" class="article">
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><a href="/articles/">Articles</a><span>/</span><a href="/creation-de-contenu/">Création de contenu</a></nav>
+<header class="article-tete">
+  <h1>Le bon volume sonore d&#x27;une vidéo pour les réseaux</h1>
+  <p class="chapo">Une vidéo trop faible se fait zapper, une vidéo trop forte sature. Pour régler le volume, on ne regarde plus les crêtes mais la sonie, mesurée en LUFS. Voici l&#x27;essentiel, et mon réglage.</p>
+  <p class="a-meta"><span>Helal Andesha</span><span><time datetime="2026-12-18">18 décembre 2026</time></span><span>4 min de lecture</span></p>
+</header>
+<div class="article-corps"><p>Quand on enchaîne des vidéos sur un téléphone, on entend tout de suite celle qui est trop faible, ou celle qui fait sursauter. Pendant longtemps, on réglait le son en regardant les crêtes : on poussait jusqu'à ce que le point le plus fort touche le plafond. Ce réglage ne dit presque rien de ce que l'oreille perçoit. Les normes de la radio et de la télévision ont donc changé de mesure. Les plateformes ont suivi, chacune à sa façon.</p>
+<h2>Le LUFS, une mesure de la sonie</h2>
+<p>La sonie, c'est le volume tel que l'oreille le ressent, et pas le niveau électrique du signal. Pour la mesurer, l'Union internationale des télécommunications publie la recommandation <strong>UIT-R BS.1770</strong>, intitulée en anglais « Algorithms to measure audio programme loudness and true-peak audio level ». Sa version en vigueur est la BS.1770-5, de novembre 2023. Elle décrit deux mesures : la sonie d'un programme et son niveau de crête vraie.</p>
+<p>C'est elle qui définit les unités qu'on retrouve partout :</p>
+<ul><li><strong>le LU</strong> (Loudness Unit), l'unité d'écart de sonie ;</li><li><strong>le LUFS</strong> (Loudness Units referenced to Full Scale), la sonie rapportée au plafond numérique. Le LUFS est l'équivalent du LKFS, le nom employé dans le texte de l'UIT.</li></ul>
+<p>Les valeurs sont négatives : −23 LUFS est plus faible que −14 LUFS.</p>
+<h2>Ce que dit la norme EBU R 128</h2>
+<p>L'Union européenne de radio-télévision (UER, ou EBU en anglais) a publié la recommandation <strong>R 128</strong>, « Loudness normalisation and permitted maximum level of audio signals ». Sa cinquième version date de novembre 2023.</p>
+<p>Son point de départ est un constat : la normalisation par les crêtes a créé de grandes différences de volume entre les programmes et entre les chaînes, et ces écarts sont la première cause de plaintes du public. La R 128 recommande donc :</p>
+<ul><li>de régler chaque programme sur sa <strong>sonie moyenne intégrée</strong>, mesurée sur toute sa durée ;</li><li>une cible de <strong>−23,0 LUFS</strong> pour la diffusion ;</li><li>une <strong>crête vraie</strong> qui ne dépasse pas <strong>−1 dBTP</strong> en production ;</li><li>de mesurer le signal en entier, voix, musique et effets ensemble, avec un appareil conforme à BS.1770.</li></ul>
+<p>C'est cela, la normalisation du volume : on ne pousse plus le son au maximum, on amène chaque programme à la même sonie.</p>
+<h2>Et sur internet ?</h2>
+<p>L'UER a ajouté un supplément pour le streaming, la <strong>R 128 s2</strong>. Il constate que les services en ligne utilisent en général une cible plus haute que la télévision. Il distingue deux situations d'écoute : un téléviseur ou une chaîne hi-fi, avec de la réserve et peu de bruit autour, et un smartphone, avec peu de réserve et souvent du bruit. Quand aucune métadonnée ne règle le volume à la lecture, il admet, à titre provisoire, un niveau de diffusion entre <strong>−20 et −16 LUFS</strong>.</p>
+<p>Côté plateformes, il faut s'en tenir à ce qu'elles écrivent :</p>
+<ul><li><strong>Spotify</strong>, pour la musique, l'annonce sur sa page d'aide : les titres sont ajustés à −14 dB LUFS par défaut, en se référant à la norme UIT 1770. Un master plus faible reçoit un gain positif.</li><li><strong>YouTube</strong> ne donne pas de chiffre cible dans son aide. Elle décrit le « volume stable » : activé par défaut, il réduit les écarts entre les passages faibles et forts. Il n'est pas disponible pour toutes les vidéos, et il est désactivé pour YouTube Music et les clips officiels.</li></ul>
+<p>Retenez surtout ceci : une plateforme peut baisser ou relever votre vidéo. Mieux vaut lui donner un son déjà propre et régulier.</p>
+<h2>Mon réglage : −14 LUFS, crête à −1 dB</h2>
+<p>Je règle tous mes films autour de <strong>−14 LUFS</strong>, avec une crête à <strong>−1 dB</strong>. Ce n'est pas une norme de la vidéo en ligne : c'est un choix, pour que tous mes films sonnent pareil d'un réseau à l'autre. Reims Talent était d'abord à −18 LUFS. Je l'ai passé à −14 pour l'aligner sur le reste.</p>
+<p>Ma méthode, dans l'ordre :</p>
+<ol><li><strong>soigner la voix d'abord</strong> : un bon enregistrement vaut mieux que tous les réglages ;</li><li><strong>creuser la musique sous la voix</strong> : elle descend quand on parle et remonte dans les silences ;</li><li><strong>mesurer la sonie intégrée</strong> du film entier, voix et musique ensemble ;</li><li><strong>appliquer un seul gain</strong> pour atteindre la cible ;</li><li><strong>poser un limiteur</strong> pour que la crête reste sous −1 dB.</li></ol>
+<p>J'évite les traitements qui compriment fort la voix. Sur un film, une voix trop traitée sonnait écrasée : je suis revenu au son d'origine, avec un simple gain et un limiteur.</p>
+<h2>Vérifier à l'oreille, sur un téléphone</h2>
+<p>La mesure ne remplace pas l'écoute. Avant de publier, je regarde le film sur un téléphone, au volume où je regarde d'habitude les réseaux. Puis j'enchaîne avec une autre vidéo du fil. Si je dois toucher au volume entre les deux, quelque chose ne va pas.</p>
+<p>Pour le son à la prise, voyez aussi <a href="/articles/filmer-portrait-video/">comment filmer le portrait d'un talent</a>. Et si vous voulez des films prêts à publier, réglés et mesurés : <a href="/#contact">écrivez-moi</a>.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://tech.ebu.ch/publications/r128" rel="noopener">EBU R 128, Loudness normalisation and permitted maximum level of audio signals</a>, Union européenne de radio-télévision</li><li><a href="https://tech.ebu.ch/docs/r/r128s2.pdf" rel="noopener">EBU R 128 s2, Loudness in Streaming</a>, Union européenne de radio-télévision</li><li><a href="https://www.itu.int/rec/R-REC-BS.1770" rel="noopener">Recommandation UIT-R BS.1770</a>, Union internationale des télécommunications</li><li><a href="https://support.spotify.com/artists/article/loudness-normalization/" rel="noopener">Normalisation du niveau sonore sur Spotify</a>, Spotify for Artists</li><li><a href="https://support.google.com/youtube/answer/14106294?hl=fr" rel="noopener">Contrôler le volume des vidéos sur votre appareil</a>, Aide YouTube</li></ul></div>
+<footer class="article-pied">
+  <a class="a-vers v-creation" href="/creation-de-contenu/"><i class="point"></i><span><small>Le monde de cet article</small>Création de contenu</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <aside class="a-voisins"><p class="sur">Dans le même monde</p><ul class="articles"><li><a href="/articles/ecrire-une-legende/"><span class="a-titre">Écrire une légende qui donne envie de lire</span><span class="a-chapo">La vidéo arrête le pouce ; la légende fait rester, comprendre, puis agir. Voici la méthode que j&#x27;applique aux légendes de Reims Talent et des comptes associatifs que j&#x27;ai tenus.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li><li><a href="/articles/ligne-editoriale-une-page/"><span class="a-titre">Écrire sa ligne éditoriale en une page</span><span class="a-chapo">Une ligne éditoriale n&#x27;est pas un document à ranger dans un dossier. C&#x27;est une page qu&#x27;on relit avant chaque publication, et qui dit oui ou non à une idée.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li><li><a href="/articles/couverture-de-video/"><span class="a-titre">Une couverture de vidéo qui donne envie de cliquer</span><span class="a-chapo">Dans une grille de profil ou une liste de vidéos, la couverture décide du clic avant même la première seconde du film. Voici comment je fais celles des films de Reims Talent.</span><span class="a-meta"><span>4 min de lecture</span></span></a></li></ul></aside>
+</footer>
+</main>
+<footer class="pied">
+  <div class="bande" aria-hidden="true"></div>
+  <div class="pied-dedans">
+    <div class="pied-marque">
+      <a class="marque" href="/"><svg class="glyphe" viewBox="0 0 20 20" aria-hidden="true"><circle class="g-rt" cx="4.9" cy="4.9" r="4.5"/><circle class="g-creation" cx="15.1" cy="4.9" r="4.5"/><circle class="g-arte" cx="4.9" cy="15.1" r="4.5"/><circle class="g-apps" cx="15.1" cy="15.1" r="4.5"/><path class="g-etoile" d="M10 6.2a3.8 3.8 0 0 0 3.8 3.8 3.8 3.8 0 0 0-3.8 3.8 3.8 3.8 0 0 0-3.8-3.8 3.8 3.8 0 0 0 3.8-3.8z"/></svg><span class="marque-nom">Andesha</span><span class="marque-suite">Studio</span></a>
+      <p>© 2026 Helal ANDESHA EI · Reims</p>
+      <p><a href="mailto:helal@andesha.fr">helal@andesha.fr</a></p>
+    </div>
+    <nav aria-label="Canaux"><p class="sur">Canaux</p><ul><li><a data-vers="rt" href="/reims-talent/">Reims Talent</a></li><li><a data-vers="creation" href="/creation-de-contenu/">Création de contenu</a></li><li><a data-vers="arte" href="/arte-noir/">L&#x27;Arte Noir</a></li><li><a data-vers="apps" href="/apps/">Apps</a></li><li><a data-vers="gestion" href="/gestion-et-finance/">Gestion et finance</a></li></ul></nav>
+    <nav aria-label="Informations"><p class="sur">Informations</p><ul><li><a href="/articles/">Articles</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/credits/">Crédits</a></li><li><a href="/charte/">Charte graphique</a></li></ul></nav>
+  </div>
+</footer>
+<script src="/assets/site.js?v=9" defer></script>
+</body>
+</html>

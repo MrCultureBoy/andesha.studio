@@ -565,3 +565,8 @@ html[data-theme="nuit"] .monde[data-monde="gestion"] { color-scheme: dark; --fon
 .a-voisins .sur { margin-bottom: 10px; }
 .insecable { white-space: nowrap; }
 @media (max-width: 560px) { .article-tete .a-meta span + span::before { content: none; } }
+.a-sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.a-sommaire a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); font-size: 14px; transition: border-color .15s; }
+.a-sommaire a:hover { border-color: var(--trait-fort); }
+.a-sommaire span { color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.a-groupe { scroll-margin-top: 90px; }
